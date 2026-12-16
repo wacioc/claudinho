@@ -4,6 +4,19 @@ What each version of claudinho holds. Versions follow [semantic versioning](http
 is tagged `vX.Y.Z`, and the app shows its version in the header. From 0.1.1 on, each version's installers are on
 the [releases page](https://github.com/wacioc/claudinho/releases).
 
+## 0.11.3 (2026-12-16)
+
+**Window**
+
+- The window fits smaller screens, such as a 14-inch laptop. Before, the top bar stayed on one row and pushed
+  the Claude Code version, its update button, the bell and the settings off the right edge. Now its two halves,
+  the folder on the left and the account and versions on the right, share a row where they fit, and the right
+  half goes under the left one where they do not. The folder's path and the account are cut short first; their
+  whole text shows on hover. The list of notifications opens under the bell, wherever the bell is.
+- The detail view's list of sessions, its side panel and the trees of the Files and the .claude tab narrow with
+  the window, so the terminal keeps room on a laptop screen. The window can no longer be made narrower than
+  860 pixels, where the top bar's right half no longer fits a row.
+
 ## 0.11.2 (2026-12-16)
 
 **Pull requests**
