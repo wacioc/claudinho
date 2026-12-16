@@ -297,6 +297,12 @@ the same name, so each of those also shows the name Claude Code gave it. A click
 tab you are on: from one terminal to the next, from one session's diff to the next one's, or from one's files
 to the next one's.
 
+A terminal has no scrollbar while Claude Code is in its full-screen view: the conversation is kept by Claude
+Code, which scrolls it, and the terminal holds the one screen that shows. The wheel scrolls it, PgUp and PgDn
+go half a screen, and Home and End go to its start and its end. In the prompt, Ctrl+A and Ctrl+E go to the ends
+of the line, which Home and End did before. Where the lines are the terminal's own, as after a session has
+ended, there is a scrollbar, and Home and End go to their ends.
+
 Sessions started outside the app are not in the list: they have no view to go to.
 
 ### Sessions started outside the app

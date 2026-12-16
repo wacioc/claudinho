@@ -348,8 +348,22 @@ function statusOf(i) {
 
 // Windows/Linux terminal conventions: Ctrl+C copies when text is selected (else it interrupts), Ctrl+V pastes.
 // macOS uses Cmd+C / Cmd+V through the app menu.
+//
+// Home and End go to the top and the bottom of what the terminal shows. In Claude Code's full-screen view that
+// is the conversation, which Claude Code scrolls itself: the terminal holds one screen of it and so has no
+// scrollbar there. Claude Code takes Ctrl+Home and Ctrl+End for the two ends, so those are sent in their place.
+// Anywhere else the lines are the terminal's own. The cursor in the prompt keeps Ctrl+A and Ctrl+E for the ends
+// of its line.
+// ponytail: whatever draws in the alternate screen is taken for Claude Code. Nothing else the app starts does.
 function termKeys(e, term) {
-  if (IS_MAC || e.type !== 'keydown' || !e.ctrlKey || e.altKey || e.metaKey) return true;
+  if ((e.key === 'Home' || e.key === 'End') && !e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey) {
+    if (e.type !== 'keydown') return false;
+    const top = e.key === 'Home';
+    if (term.buffer.active.type === 'alternate') term.input(top ? '\x1b[1;5H' : '\x1b[1;5F');
+    else if (top) term.scrollToTop(); else term.scrollToBottom();
+    e.preventDefault(); return false;
+  }
+  if (IS_MAC ||e.type !== 'keydown' || !e.ctrlKey || e.altKey || e.metaKey) return true;
   if (e.code === 'KeyC' && (e.shiftKey || term.hasSelection())) {
     e.preventDefault(); call('clipWrite', term.getSelection()); term.clearSelection(); return false;
   }
