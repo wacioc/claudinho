@@ -10,23 +10,26 @@
 </head>
 <body>
 <header>
-  <span class="brand">claudinho</span>
-  <button id="version" class="link" title="Look for a newer version of claudinho now" hidden></button>
-  <button id="btn-update-app" hidden></button>
-  <span id="repo-name" class="repo"></span>
-  <button id="btn-open">Open folder…</button>
-  <button id="btn-clone">Clone from GitHub…</button>
-  <select id="mode" title="Where sessions work: in worktrees on this computer, or each in a Docker container of its own. Each way has its own sessions, and the window shows those of the one chosen here.">
-    <option value="worktree">🌳 Worktrees</option>
-    <option value="docker">🐳 Docker</option>
-  </select>
-  <span class="spacer"></span>
-  <span id="account"></span>
-  <span id="usage"></span>
-  <button id="claude-version" class="link" title="Look for a newer version of Claude Code now" hidden></button>
-  <button id="btn-update" hidden></button>
-  <button id="btn-bell" title="Notifications">🔔<span id="n-bell" hidden></span></button>
-  <button id="btn-settings" title="Settings">⚙</button>
+  <div class="bar">
+    <span class="brand">claudinho</span>
+    <button id="version" class="link" title="Look for a newer version of claudinho now" hidden></button>
+    <button id="btn-update-app" hidden></button>
+    <span id="repo-name" class="repo"></span>
+    <button id="btn-open">Open folder…</button>
+    <button id="btn-clone">Clone from GitHub…</button>
+    <select id="mode" title="Where sessions work: in worktrees on this computer, or each in a Docker container of its own. Each way has its own sessions, and the window shows those of the one chosen here.">
+      <option value="worktree">🌳 Worktrees</option>
+      <option value="docker">🐳 Docker</option>
+    </select>
+  </div>
+  <div class="bar">
+    <span id="account"></span>
+    <span id="usage"></span>
+    <button id="claude-version" class="link" title="Look for a newer version of Claude Code now" hidden></button>
+    <button id="btn-update" hidden></button>
+    <button id="btn-bell" title="Notifications">🔔<span id="n-bell" hidden></span></button>
+    <button id="btn-settings" title="Settings">⚙</button>
+  </div>
 </header>
 <nav>
   <button class="tab active" data-view="instances">Instances <span id="n-instances"></span></button>

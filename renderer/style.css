@@ -21,13 +21,17 @@ button.link { border: 0; background: none; color: var(--dim); text-decoration: u
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
 
 header, nav, .toolbar { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-header { background: var(--panel); flex-wrap: nowrap; white-space: nowrap; }
-header > * { flex: none; }
+/* the top bar: two halves, side by side where they fit. On a narrower window the right half goes under the left
+   one, and in each half the folder's path and the account give way first, cut short */
+header { background: var(--panel); row-gap: 4px; }
+header .bar { display: flex; align-items: center; gap: 10px; min-width: 0; white-space: nowrap; }
+header .bar > * { flex: none; }
+header .bar + .bar { margin-left: auto; }
+#account { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .brand { color: var(--accent); font-weight: bold; }
 .brand::before { content: "▌"; }
 header .repo { color: var(--dim); flex: 0 1 auto; min-width: 60px; overflow: hidden; text-overflow: ellipsis; }
 .repo b { color: var(--fg); }
-header .spacer { flex: 1 0 0; }
 #usage { display: flex; gap: 14px; }
 .usage-win.ok { color: var(--ok); } .usage-win.warn { color: var(--warn); } .usage-win.bad { color: var(--bad); } .usage-win.stale { opacity: .55; }
 /* the bell, with the number of new notifications in a red circle on its corner, and the list it opens */
@@ -98,7 +102,8 @@ main > section { height: 100%; display: flex; flex-direction: column; min-height
 #view-instances.detail .card:not(.detail) { display: none; }
 .card.detail { height: 100%; border: 0; border-radius: 0; cursor: default; }
 .card.detail .back { display: inline-block; }
-.card.detail .body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
+/* the panels beside the terminal narrow with the window, down to a floor, so a laptop screen leaves the terminal room */
+.card.detail .body { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 27vw, 400px); }
 .card.detail .term-wrap { height: 100%; padding: 6px; pointer-events: auto; }
 .card.detail .term-host { width: 100%; height: 100%; }
 .card.detail .side { display: block; overflow: auto; border-left: 1px solid var(--line); padding: 4px 12px 12px; }
@@ -130,7 +135,7 @@ main > section { height: 100%; display: flex; flex-direction: column; min-height
 /* the detail view's list of sessions, beside the one on show */
 #sessions { display: none; }
 #view-instances.detail { flex-direction: row; }
-#view-instances.detail #sessions { display: block; flex: none; width: 230px; overflow: auto; border-right: 1px solid var(--line); background: var(--panel); }
+#view-instances.detail #sessions { display: block; flex: none; width: clamp(160px, 15vw, 230px); overflow: auto; border-right: 1px solid var(--line); background: var(--panel); }
 #view-instances.detail #scroll { min-width: 0; }
 .srow { padding: 7px 10px; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; cursor: pointer; }
 .srow:hover { background: var(--line); }
@@ -174,7 +179,7 @@ main > section { height: 100%; display: flex; flex-direction: column; min-height
    that was clicked, to read. Its bar is the Diff tab's. */
 .files { min-height: 0; display: flex; flex-direction: column; }
 .files-panes { flex: 1; min-height: 0; display: flex; }
-.files-tree { flex: none; width: 270px; overflow: auto; border-right: 1px solid var(--line); user-select: none; }
+.files-tree { flex: none; width: clamp(180px, 18vw, 270px); overflow: auto; border-right: 1px solid var(--line); user-select: none; }
 .files-root { font-size: 11px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; }
 /* a row spans the tree, so that all of it lights up under the mouse; its depth (--d) only moves what is in it.
    A file's row is a button, and looks like the others */
@@ -227,7 +232,7 @@ td.num, td.when { color: var(--dim); white-space: nowrap; }
 
 /* ---- .claude ---- */
 #view-config { flex-direction: row; }
-#tree { width: 320px; overflow: auto; border-right: 1px solid var(--line); }
+#tree { width: clamp(200px, 22vw, 320px); overflow: auto; border-right: 1px solid var(--line); }
 #tree h4 { margin: 0; padding: 10px 12px 4px; font-size: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-top: 1px solid var(--line); }
 #tree summary { padding: 5px 12px; color: var(--accent); cursor: pointer; }
 .file { padding: 2px 12px 2px 28px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

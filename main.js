@@ -1531,7 +1531,7 @@ function createWindow() {
   // The default menu's accelerators (Ctrl+R, Ctrl+W, Ctrl+C...) would swallow keys meant for the terminals.
   if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
   win = new BrowserWindow({
-    width: 1500, height: 950, backgroundColor: '#0b0e14', title: 'claudinho',
+    width: 1500, height: 950, minWidth: 860, minHeight: 500, backgroundColor: '#0b0e14', title: 'claudinho',   // narrower, the top bar's right half no longer fits a row
     webPreferences: { preload: path.join(__dirname, 'preload.js') },
   });
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));

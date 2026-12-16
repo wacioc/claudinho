@@ -210,6 +210,7 @@ function openNotes() {
     },
   }, h('span.mark', NOTE_MARKS[n.kind]), h('div', n.label && h('b', `${n.label} `), n.text, h('div.hint', new Date(n.at).toLocaleTimeString()))))
     : [h('div.empty', 'Nothing yet. A session that asks for input, or is done, shows up here.')]));
+  $('#notes').style.top = `${$('#btn-bell').getBoundingClientRect().bottom + 6}px`;   // the bell is lower when the top bar takes two rows
   $('#notes').hidden = false;
   if (list.some(n => !n.seen)) call('seen');
 }
@@ -280,6 +281,7 @@ function renderTop() {
   $('#repo-name').title = r ? r.path : '';
   $('#account').textContent = !state.claudeFound ? 'Claude Code CLI not found on PATH'
     : a && a.loggedIn ? `✉ ${a.email}${a.subscriptionType ? ` · ${a.subscriptionType}` : ''}` : 'Not logged in: run `claude` and /login';
+  $('#account').title = $('#account').textContent;   // the whole of it, when a narrow window cuts it short
   $('#usage').replaceChildren(...(u ? [usageWin('5h', u.five_hour, u.at), usageWin('7d', u.seven_day, u.at)]
     : [h('span.hint', '5h / 7d usage shows up after an instance gets its first reply')]));
   // Claude Code itself: the version installed, and a button when a newer one is out.
