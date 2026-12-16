@@ -4,6 +4,16 @@ What each version of claudinho holds. Versions follow [semantic versioning](http
 is tagged `vX.Y.Z`, and the app shows its version in the header. From 0.1.1 on, each version's installers are on
 the [releases page](https://github.com/wacioc/claudinho/releases).
 
+## 0.11.2 (2026-12-16)
+
+**Pull requests**
+
+- A session that opens its pull request and merges it within seconds is now closed like any other whose pull
+  request is merged. Before, the app looked for a new pull request at most once in half a minute, could miss
+  the time it was open, and then left the session and its worktree or container in place. A pull request opened
+  after the session was started in the app now counts as one the app saw open. A session resumed after its
+  merge is still left open.
+
 ## 0.11.1 (2026-11-26)
 
 **Issues**
