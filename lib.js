@@ -74,11 +74,16 @@ function prAction(pr, autoMerge) {
 }
 
 // What to do about a session's pull request while its work is done (see followPr in main.js): 'close' once one
-// that was seen open (inst.prWasOpen) is merged, 'look' again at an open one read a minute ago or more.
-// One merged before the app first saw it (a session resumed days later) closes nothing: that may be on purpose.
+// that was open while the session ran here is merged, 'look' again at an open one read a minute ago or more.
+// Open while it ran here: seen open (inst.prWasOpen), or opened since the session was started here. A session
+// that merges its own pull request can do so within seconds, between two looks, and is never seen open.
+// One opened before the session was started here and merged before the app first saw it (a session resumed
+// days later) closes nothing: that may be on purpose.
+// ponytail: `created` is GitHub's clock and `startedAt` this computer's. A clock here that is ahead by more
+// than the session took to open its pull request misses such a merge, and the session stays open as before.
 function prFollow(inst, now) {
   if (!inst.pr || !(inst.done || inst.exited)) return null;
-  if (inst.pr.state === 'MERGED') return inst.prWasOpen ? 'close' : null;
+  if (inst.pr.state === 'MERGED') return inst.prWasOpen || inst.pr.created >= inst.startedAt ? 'close' : null;
   return inst.pr.state === 'OPEN' && now - (inst.prLooked || 0) >= 60000 ? 'look' : null;
 }
 

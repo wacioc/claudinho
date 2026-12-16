@@ -874,10 +874,11 @@ async function readPr(inst) {
   let pr = null;
   // gh reads the branch from the folder. A session in a container has no folder here, so its branch is named.
   if (inst.box && !inst.branch) return null;   // its container has not said yet which one it is on
-  try { pr = JSON.parse(await run('gh', ['pr', 'view', ...(inst.box ? [inst.branch] : []), '--json', 'number,state,url,isDraft,title,body,additions,deletions,mergeable'], hostDir(inst), GH_WAIT)); } catch { /* no PR on this branch */ }
+  try { pr = JSON.parse(await run('gh', ['pr', 'view', ...(inst.box ? [inst.branch] : []), '--json', 'number,state,url,isDraft,title,body,additions,deletions,mergeable,createdAt'], hostDir(inst), GH_WAIT)); } catch { /* no PR on this branch */ }
   if (!pr) return null;
   // conflict: GitHub says it cannot be merged as it is. It answers UNKNOWN while it works that out, which a later look settles.
-  inst.pr = { number: pr.number, url: pr.url, draft: !!pr.isDraft, state: pr.state, conflict: pr.mergeable === 'CONFLICTING' };
+  // created: when it was opened, for a merge that came before the app saw it open (see lib.prFollow).
+  inst.pr = { number: pr.number, url: pr.url, draft: !!pr.isDraft, state: pr.state, conflict: pr.mergeable === 'CONFLICTING', created: Date.parse(pr.createdAt) };
   if (pr.state === 'OPEN') inst.prWasOpen = true;
   if (pr.state === 'MERGED' && !/^merged/.test(inst.merge || '')) inst.merge = 'merged';
   return pr;

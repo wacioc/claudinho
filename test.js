@@ -52,6 +52,9 @@ assert.strictEqual(lib.prFollow({ pr: { state: 'MERGED' }, prWasOpen: true, done
 assert.strictEqual(lib.prFollow({ pr: { state: 'MERGED' }, prWasOpen: true, exited: true }, 0), 'close');
 assert.strictEqual(lib.prFollow({ pr: { state: 'MERGED' }, prWasOpen: true }, 0), null);              // mid-turn: not closed under it
 assert.strictEqual(lib.prFollow({ pr: { state: 'MERGED' }, done: true }, 0), null);                   // merged before the app saw it open
+assert.strictEqual(lib.prFollow({ pr: { state: 'MERGED', created: 2000 }, startedAt: 1000, done: true }, 0), 'close');   // opened and merged between two looks
+assert.strictEqual(lib.prFollow({ pr: { state: 'MERGED', created: 2000 }, startedAt: 1000 }, 0), null);                  // the same, mid-turn
+assert.strictEqual(lib.prFollow({ pr: { state: 'MERGED', created: 1000 }, startedAt: 2000, done: true }, 0), null);      // resumed after the merge
 assert.strictEqual(lib.prFollow({ pr: { state: 'OPEN' }, done: true, prLooked: 1000 }, 61000), 'look');
 assert.strictEqual(lib.prFollow({ pr: { state: 'OPEN' }, done: true, prLooked: 1000 }, 60000), null);
 assert.strictEqual(lib.prFollow({ pr: { state: 'CLOSED' }, done: true }, 1e9), null);

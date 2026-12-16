@@ -1954,6 +1954,23 @@ session closed and the worktree was kept, which the notification said. `gh` was 
 
 Verified with `npm test` and by reading the queue: nothing else held an issue back on the count. Not tried live.
 
+### After 0.11.1: a pull request its session merged within seconds
+
+> Why didn't container 7 self-delete since the PR it was monitoring was merged already?
+
+The session, at "semi" autonomy, opened its pull request and merged it 33 seconds later. While no pull request
+is known the app looks at most once in half a minute, after a tool call: one look came 13 seconds before the
+pull request was opened and the next 3 seconds after it was merged, so it was never seen open, and only one
+seen open closed its session.
+
+| Decision | Why |
+|---|---|
+| A merged pull request also closes its session when it was opened after the session was started here (`created` against `startedAt`, in `lib.prFollow`). | That is what "the app saw it open" stood for: the pull request belongs to this run of the session. A session resumed after its merge is still left alone, as its pull request is older than its start. |
+| Not more looks instead. | A session can open and merge in one command; no number of looks is sure to fall in between. |
+
+Verified with `npm test`, and with what `gh pr view` returns for that pull request, read the way the app reads
+it and handed to `lib.prFollow` with the session's start: 'close'. Not tried live.
+
 ## 17. Still open
 
 - In a window as wide as the app opens it, with no usage figures yet and a long account name, the header is

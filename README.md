@@ -713,8 +713,10 @@ runs on with real load and prints what it measured; `node cpu-check.js <scenario
   them the session counts as done.
 - The button to merge or mark ready, or the "Merge conflicts" in its place, can be up to a minute behind
   GitHub: while a session's work is done, its open pull request is looked at once a minute. A pull request
-  merged then closes its session, and its worktree or container goes unless that would discard work. One
-  that was already merged when the app first saw it (a session resumed after the merge) closes nothing.
+  merged then closes its session, and its worktree or container goes unless that would discard work. So does
+  one that its session opened and merged before the app saw it open. One that was opened before the session
+  was started here and already merged when the app first saw it (a session resumed after the merge) closes
+  nothing.
 - The Issues tab lists the newest 1000 issues and the Pull requests tab the newest 200 open pull requests. In
   a repository with more, the oldest are missing from the lists.
 - A session's issue button knows where to go from the issue it was sent after. A session on record from 0.6.0
