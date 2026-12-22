@@ -4,6 +4,13 @@ What each version of claudinho holds. Versions follow [semantic versioning](http
 is tagged `vX.Y.Z`, and the app shows its version in the header. From 0.1.1 on, each version's installers are on
 the [releases page](https://github.com/wacioc/claudinho/releases).
 
+## 0.11.4 (2026-12-22)
+
+**Issues**
+
+- The rows of issues that are free to be picked up are yellow: open, not blocked, assigned to nobody, and
+  without sub-issues. A blocker that is closed as completed does not count, the label "blocked" does.
+
 ## 0.11.3 (2026-12-16)
 
 **Window**
