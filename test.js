@@ -107,10 +107,15 @@ assert.throws(() => lib.reviewVerdict(JSON.stringify({ structured_output: { verd
 const issue = lib.mapIssue({
   number: 9, title: 't', state: 'OPEN', url: 'u', updatedAt: 'd', author: null, labels: { nodes: [] }, assignees: { nodes: [{ login: 'a' }] },
   blockedBy: { nodes: [{ number: 4, title: 'x', url: 'u4', stateReason: 'COMPLETED' }, { number: 5, title: 'y', url: 'u5', stateReason: null }] },
+  subIssuesSummary: { total: 0 },
 });
 assert.strictEqual(issue.blocked, true);
 assert.deepStrictEqual(issue.blockedBy.map(b => [b.number, b.done]), [[4, true], [5, false]]);
-assert.strictEqual(lib.mapIssue({ ...issue, labels: { nodes: [{ name: 'Blocked' }] }, assignees: { nodes: [] }, blockedBy: { nodes: [] } }).blocked, true);
+assert.strictEqual(lib.mapIssue({ ...issue, labels: { nodes: [{ name: 'Blocked' }] }, assignees: { nodes: [] }, blockedBy: { nodes: [] }, subIssuesSummary: { total: 0 } }).blocked, true);
+// free to be picked up (the yellow rows): open, not blocked, unassigned, no sub-issues; a completed blocker is none
+const free = over => lib.mapIssue({ state: 'OPEN', labels: { nodes: [] }, assignees: { nodes: [] }, blockedBy: { nodes: [{ number: 4, stateReason: 'COMPLETED' }] }, subIssuesSummary: { total: 0 }, ...over }).free;
+assert.deepStrictEqual([free(), free({ state: 'CLOSED' }), free({ labels: { nodes: [{ name: 'blocked' }] } }), free({ assignees: { nodes: [{ login: 'a' }] } }),
+  free({ blockedBy: { nodes: [{ number: 5, stateReason: null }] } }), free({ subIssuesSummary: { total: 2 } })], [true, false, false, false, false, false]);
 assert.ok(lib.issuesQuery('OPEN').includes('states: [OPEN]') && !lib.issuesQuery('ALL').includes('states'));
 assert.strictEqual(lib.issueUrl(lib.parseGitHub('git@github.com:acme/widgets.git'), 343), 'https://github.com/acme/widgets/issues/343');   // a session's issue, from the folder's remote
 assert.ok(lib.issuesQuery('OPEN').includes('orderBy: {field: CREATED_AT, direction: DESC}'));   // newest first: a list cut short misses its oldest

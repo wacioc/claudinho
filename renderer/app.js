@@ -1155,7 +1155,7 @@ function renderIssues() {
   $('#issues').replaceChildren(h('table',
     h('thead', h('tr', ['#', 'Title', 'Blocked by', 'Assignees', 'Updated'].map(c => h('th', c)))),
     h('tbody', list.map((is, idx) => h('tr', {
-      className: selected.has(is.number) ? 'sel' : '',
+      className: `${is.free ? 'free' : ''}${selected.has(is.number) ? ' sel' : ''}`,
       onclick: e => {
         if (e.shiftKey && lastIdx != null) for (let k = Math.min(lastIdx, idx); k <= Math.max(lastIdx, idx); k++) selected.add(list[k].number);
         else if (e.ctrlKey || e.metaKey) { if (!selected.delete(is.number)) selected.add(is.number); lastIdx = idx; }

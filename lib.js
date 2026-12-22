@@ -128,6 +128,7 @@ function issuesQuery(state) {
         labels(first: 10) { nodes { name color } }
         assignees(first: 5) { nodes { login } }
         blockedBy(first: 20) { nodes { number title url stateReason } }
+        subIssuesSummary { total }
       }
     }
   }
@@ -137,11 +138,14 @@ function issuesQuery(state) {
 function mapIssue(n) {
   const blockedBy = n.blockedBy.nodes.map(b => ({ number: b.number, title: b.title, url: b.url, done: b.stateReason === 'COMPLETED' }));
   const labels = n.labels.nodes;
+  // Native dependencies first; a plain "blocked" label still counts, it just has no number to show.
+  const blocked = blockedBy.some(b => !b.done) || labels.some(l => /^blocked$/i.test(l.name));
   return {
     number: n.number, title: n.title, state: n.state, url: n.url, updatedAt: n.updatedAt,
     author: n.author ? n.author.login : '', labels, assignees: n.assignees.nodes.map(a => a.login), blockedBy,
-    // Native dependencies first; a plain "blocked" label still counts, it just has no number to show.
-    blocked: blockedBy.some(b => !b.done) || labels.some(l => /^blocked$/i.test(l.name)),
+    blocked,
+    // Free to be picked up: open, nothing in its way, nobody on it, and not a parent, whose work is in its sub-issues.
+    free: n.state === 'OPEN' && !blocked && !n.assignees.nodes.length && !n.subIssuesSummary.total,
   };
 }
 
